@@ -8,8 +8,39 @@ program: D 300 D 300 W 200 D 100 Then, the output should be: 500
 Hints: In case of input data being supplied to the question, it should be assumed to be a console input.
 """
 
-Deposit = int(input("Enter deposite amount: "))
-WithDrawal = int(input("Enter withdrawal amount: "))
+Total_amount = 0
 
 while True:
-    pass
+    print("\n===bank process=====")
+    print("1. deposite")
+    print("2. withdrawl")
+    print("3. exit")
+
+    
+
+    choice = input("Enter your choice: ")
+    
+    
+
+    if choice == "3":
+        print("process closed")
+        break
+
+    elif choice == "1":
+        Deposit = int(input("Enter deposite amount: "))
+        Total_amount =  Total_amount + Deposit
+        
+        
+
+    elif choice == "2":
+        WithDrawal = int(input("Enter withdrawal amount: "))
+        if Total_amount >= WithDrawal:
+            Total_amount = Total_amount - WithDrawal
+           
+        else:
+            print("You don't have enough money")
+    else:
+        print("Invalid  process")
+
+
+    print("Total balance", Total_amount)
